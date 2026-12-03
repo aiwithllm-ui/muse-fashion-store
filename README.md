@@ -21,3 +21,5 @@ Browse the catalog, filter and sort, search, choose a product size and color, sa
 Checkout creates a durable demo order record but does not charge a card, send email, reserve inventory, or initiate fulfillment. This is a showcase prototype, not a live merchant checkout. Connect a **private** Vercel Blob store to the Vercel project before accepting orders; the project uses Vercel OIDC to access it.
 
 Fashion photography is served from Unsplash and requires an internet connection. Accessory product art is included locally.
+
+Colour swatches update the selected product media in the catalog, product page, bag, and receipts. Bags have separate SVG artwork for each colour; photographic items use a visual colour preview until dedicated images for each variant are available. Add those images to `variantMedia` in `dist/app.js` to replace the preview treatment.
