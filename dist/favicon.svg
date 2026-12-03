@@ -1,4 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
   <title id="title">Muse Fashion</title>
-  <path d="M4 54V10h12l16 22 16-22h12v44H48V29L32 51 16 29v25z" fill="#111" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke fill"/>
+  <defs>
+    <path id="m" d="M3 55V9h14l15 21L47 9h14v46H47V30L32 52 17 30v25z"/>
+    <clipPath id="left-half"><path d="M0 0h32v64H0z"/></clipPath>
+    <clipPath id="right-half"><path d="M32 0h32v64H32z"/></clipPath>
+  </defs>
+  <use href="#m" fill="#fff" stroke="#050505" stroke-width="4" stroke-linejoin="round" paint-order="stroke fill" clip-path="url(#left-half)"/>
+  <use href="#m" fill="#050505" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke fill" clip-path="url(#right-half)"/>
 </svg>
