@@ -11,10 +11,11 @@ const valid = {
 
 test('the server calculates totals from its catalog', () => {
   const order = createOrder({ ...valid, items: [{ ...valid.items[0], price: 1 }] });
-  assert.equal(order.subtotal, 256);
-  assert.equal(order.discount, 25.6);
+  assert.equal(order.subtotal, 9998);
+  assert.equal(order.discount, 1000);
   assert.equal(order.shipping, 0);
-  assert.equal(order.total, 230.4);
+  assert.equal(order.total, 8998);
+  assert.equal(order.currency, 'INR');
   assert.match(order.id, /^MF-[A-F0-9]{20}$/);
 });
 

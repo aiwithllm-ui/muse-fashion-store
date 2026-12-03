@@ -1,18 +1,18 @@
 import { randomBytes } from 'node:crypto';
 
 const catalog = Object.freeze({
-  'linen-blazer': 128,
-  'everyday-shirt': 72,
-  'minimalist-dress': 112,
-  'wide-leg-trouser': 89,
-  'cotton-tee': 38,
-  'tailored-jacket': 92,
-  'relaxed-trouser': 94,
-  'knit-polo': 155,
-  'leather-tote': 138,
-  'crossbody-bag': 98,
-  'classic-sunglasses': 58,
-  'gold-hoops': 44
+  'linen-blazer': 4999,
+  'everyday-shirt': 2499,
+  'minimalist-dress': 4499,
+  'wide-leg-trouser': 2999,
+  'cotton-tee': 1299,
+  'tailored-jacket': 3499,
+  'relaxed-trouser': 3299,
+  'knit-polo': 5999,
+  'leather-tote': 4999,
+  'crossbody-bag': 2999,
+  'classic-sunglasses': 1999,
+  'gold-hoops': 1499
 });
 
 const sizes = Object.freeze({
@@ -69,12 +69,13 @@ export function createOrder(input) {
     return { id: item.id, size: item.size, color: item.color, qty: item.qty, unitPrice: catalog[item.id] };
   });
   const subtotal = items.reduce((sum, item) => sum + item.unitPrice * item.qty, 0);
-  const discount = input.promo === 'MUSE10' ? Math.round(subtotal * 10) / 100 : 0;
+  const discount = input.promo === 'MUSE10' ? Math.round(subtotal * 0.1) : 0;
   const delivery = input.delivery === 'express' ? 'Express' : 'Standard';
-  const shipping = delivery === 'Express' ? 24 : subtotal - discount >= 150 ? 0 : 12;
-  const total = Math.round((subtotal - discount + shipping) * 100) / 100;
+  const shipping = delivery === 'Express' ? 399 : subtotal - discount >= 4999 ? 0 : 199;
+  const total = subtotal - discount + shipping;
   return {
     id: `MF-${randomBytes(10).toString('hex').toUpperCase()}`,
+    currency: 'INR',
     date: new Date().toISOString(),
     status: 'Demo order received',
     customer,
@@ -90,6 +91,7 @@ export function createOrder(input) {
 export function publicOrder(order) {
   return {
     id: order.id,
+    currency: order.currency,
     date: order.date,
     status: order.status,
     firstName: order.customer.firstName,

@@ -16,8 +16,8 @@ The Python server previews the storefront only. Checkout requires the Vercel Fun
 
 ## Shopping flow
 
-Browse the catalog, filter and sort, search, choose a product size and color, save favorites, edit the bag, apply promo code `MUSE10`, and place a demo order. Bag, wishlist, and order history are stored in the browser. Submitted orders are validated and saved in a private Vercel Blob store by the `/api/orders` function. Receipt links retrieve a limited order summary from the server.
+Browse the catalog, filter and sort, search, choose a product size and color, save favorites, edit the bag, apply promo code `MUSE10`, and place a demo order. Prices and totals are in Indian rupees. Bag, wishlist, and order history are stored in the browser. Submitted orders are validated and saved in a private Vercel Blob store by the `/api/orders` function. Receipt links retrieve a limited order summary from the server.
 
-Checkout creates a durable demo order record but does not charge a card, send email, reserve inventory, or initiate fulfillment. This is a showcase prototype, not a live merchant checkout. Connect a **private** Vercel Blob store to the Vercel project before accepting orders; its token is provided to the functions by Vercel.
+Checkout creates a durable demo order record but does not charge a card, send email, reserve inventory, or initiate fulfillment. This is a showcase prototype, not a live merchant checkout. Connect a **private** Vercel Blob store to the Vercel project before accepting orders; the project uses Vercel OIDC to access it.
 
 Fashion photography is served from Unsplash and requires an internet connection. Accessory product art is included locally.
