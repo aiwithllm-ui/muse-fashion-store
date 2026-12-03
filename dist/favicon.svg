@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Muse Fashion</title>
+  <rect x="1" y="1" width="62" height="62" rx="15" fill="#f6f3ef" stroke="#e6e0da" stroke-width="2"/>
+  <path d="M12 46V18h6l14 17 14-17h6v28h-7V29L32 44 19 29v17z" fill="#22201f"/>
+  <circle cx="53" cy="51" r="4" fill="#b3775f"/>
+</svg>
