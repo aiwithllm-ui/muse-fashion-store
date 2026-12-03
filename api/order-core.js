@@ -12,7 +12,25 @@ const catalog = Object.freeze({
   'leather-tote': 4999,
   'crossbody-bag': 2999,
   'classic-sunglasses': 1999,
-  'gold-hoops': 1499
+  'gold-hoops': 1499,
+  'cropped-trench': 5499,
+  'knit-cardigan': 3299,
+  'satin-midi-dress': 4299,
+  'pleated-midi-skirt': 2899,
+  'linen-coord': 4999,
+  'denim-jacket': 3799,
+  'oxford-shirt': 2699,
+  'knit-sweater': 3499,
+  'linen-shirt': 2499,
+  'utility-overshirt': 3999,
+  'straight-denim': 3299,
+  'weekend-chinos': 2899,
+  'mini-shoulder-bag': 2899,
+  'canvas-weekender': 3499,
+  'silk-scarf': 1499,
+  'leather-belt': 1799,
+  'chain-pendant': 1599,
+  'woven-bucket-hat': 1299
 });
 
 const sizes = Object.freeze({
@@ -27,14 +45,38 @@ const sizes = Object.freeze({
   'leather-tote': ['One size'],
   'crossbody-bag': ['One size'],
   'classic-sunglasses': ['One size'],
-  'gold-hoops': ['One size']
+  'gold-hoops': ['One size'],
+  'cropped-trench': ['XS','S','M','L'],
+  'knit-cardigan': ['XS','S','M','L'],
+  'satin-midi-dress': ['XS','S','M','L'],
+  'pleated-midi-skirt': ['XS','S','M','L'],
+  'linen-coord': ['XS','S','M','L'],
+  'denim-jacket': ['XS','S','M','L'],
+  'oxford-shirt': ['S','M','L','XL'],
+  'knit-sweater': ['S','M','L','XL'],
+  'linen-shirt': ['S','M','L','XL'],
+  'utility-overshirt': ['S','M','L','XL'],
+  'straight-denim': ['S','M','L','XL'],
+  'weekend-chinos': ['S','M','L','XL'],
+  'mini-shoulder-bag': ['One size'],
+  'canvas-weekender': ['One size'],
+  'silk-scarf': ['One size'],
+  'leather-belt': ['One size'],
+  'chain-pendant': ['One size'],
+  'woven-bucket-hat': ['One size']
 });
 
 const colorCounts = Object.freeze({
   'linen-blazer': 2, 'everyday-shirt': 2, 'minimalist-dress': 2,
   'wide-leg-trouser': 2, 'cotton-tee': 3, 'tailored-jacket': 2,
   'relaxed-trouser': 2, 'knit-polo': 2, 'leather-tote': 2,
-  'crossbody-bag': 2, 'classic-sunglasses': 2, 'gold-hoops': 1
+  'crossbody-bag': 2, 'classic-sunglasses': 2, 'gold-hoops': 1,
+  'cropped-trench': 2, 'knit-cardigan': 2, 'satin-midi-dress': 2,
+  'pleated-midi-skirt': 2, 'linen-coord': 2, 'denim-jacket': 2,
+  'oxford-shirt': 2, 'knit-sweater': 2, 'linen-shirt': 2,
+  'utility-overshirt': 2, 'straight-denim': 2, 'weekend-chinos': 2,
+  'mini-shoulder-bag': 1, 'canvas-weekender': 1, 'silk-scarf': 1,
+  'leather-belt': 1, 'chain-pendant': 1, 'woven-bucket-hat': 1
 });
 
 function requiredText(value, label, max = 120) {

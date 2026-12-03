@@ -16,8 +16,8 @@ The Python server previews the storefront only. Checkout requires the Vercel Fun
 
 ## Shopping flow
 
-Browse the catalog, filter and sort, search, choose a product size and color, save favorites, edit the bag, apply promo code `MUSE10`, and place a demo order. Prices and totals are in Indian rupees. Bag, wishlist, and order history are stored in the browser. Submitted orders are validated and saved in a private Vercel Blob store by the `/api/orders` function. Receipt links retrieve a limited order summary from the server.
+Browse 30 products, filter and sort, search, choose a product size and color, save favorites, edit the bag, apply promo code `MUSE10`, and place a demo order. Prices and totals are in Indian rupees. Bag, wishlist, and order history are stored in the browser. Submitted orders are validated and saved in a private Vercel Blob store by the `/api/orders` function. Receipt links retrieve a limited order summary from the server.
 
 Checkout creates a durable demo order record but does not charge a card, send email, reserve inventory, or initiate fulfillment. This is a showcase prototype, not a live merchant checkout. Connect a **private** Vercel Blob store to the Vercel project before accepting orders; the project uses Vercel OIDC to access it.
 
-The original model photos remain the default for apparel and are served from Unsplash. Alternate apparel colours use local photos of people wearing the selected colour. Accessories have local product photos for every colour. The `variantMedia` map in `dist/app.js` selects these files for the catalog, product page, bag, and receipts. Default apparel photos require an internet connection.
+The new apparel uses local model photos for both available colours. The original model photos remain on most earlier products; two older women's images were replaced with more modest, product-accurate photos. Accessories use local product photography. The `variantMedia` map in `dist/app.js` selects the corresponding files for the catalog, product page, bag, and receipts. Some earlier photos and editorial images are served from Unsplash and require an internet connection.
