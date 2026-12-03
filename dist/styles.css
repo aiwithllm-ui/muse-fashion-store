@@ -2,3 +2,5 @@
 .colors-preview .color-dot{width:18px;height:18px;padding:0;border:2px solid #fff;outline:1px solid #bfb8b1;cursor:pointer;background-clip:padding-box}
 .colors-preview .color-dot.selected,.colors-preview .color-dot:focus-visible{outline:2px solid var(--ink)}
 .product-media img,.product-photo img,.cart-row img,.order-card-items img{transition:filter .25s ease,opacity .25s ease}
+
+.wishlist-heart{width:23px;height:23px;overflow:visible;display:block}.heart-outline{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.heart-fill{fill:#b35353;clip-path:inset(100% 0 0);transition:clip-path .34s cubic-bezier(.2,.7,.2,1)}[data-action="wishlist"][aria-pressed="true"] .heart-fill{clip-path:inset(0 0 0)}.heart-btn[aria-pressed="true"],.product-wishlist[aria-pressed="true"]{color:#b35353}.heart-pop .wishlist-heart{animation:heart-pop .38s cubic-bezier(.2,.8,.25,1)}@keyframes heart-pop{0%{transform:scale(.75)}55%{transform:scale(1.24)}100%{transform:scale(1)}}@media(prefers-reduced-motion:reduce){.heart-fill{transition:none}.heart-pop .wishlist-heart{animation:none}}
