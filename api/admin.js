@@ -137,7 +137,7 @@ export async function POST(request) {
       return respond({ coupon });
     }
     if (action === 'status') {
-      const id = text(body.id, 'order ID', 32);
+      const id = text(body.id, 'order ID', 35);
       if (!/^MF-(?:[A-F0-9]{20}|[A-F0-9]{32})$/.test(id)) throw new Error('Invalid order ID.');
       if (!['pending', 'approved', 'declined', 'fulfilled'].includes(body.status)) throw new Error('Invalid order status.');
       const note = optional(body.note, 300);
