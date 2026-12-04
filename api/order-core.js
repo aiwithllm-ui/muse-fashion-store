@@ -86,7 +86,36 @@ function requiredText(value, label, max = 120) {
   return value.trim();
 }
 
-export function createOrder(input) {
+export function priceCart(input, { productOverrides = [], coupons = [] } = {}) {
+  if (!input || typeof input !== 'object') throw new Error('Invalid order.');
+  if (!Array.isArray(input.items) || input.items.length === 0 || input.items.length > 30) {
+    throw new Error('Your bag must contain 1 to 30 items.');
+  }
+  const managed = new Map(productOverrides.map(product => [product.id, product]));
+  const items = input.items.map(item => {
+    if (!item || typeof item.id !== 'string') throw new Error('Your bag contains an unavailable item.');
+    const override = managed.get(item.id);
+    if (override?.active === false || (!override && !Object.hasOwn(catalog, item.id))) throw new Error('Your bag contains an unavailable item.');
+    const itemSizes = override?.sizes ?? sizes[item.id];
+    const itemColors = override?.colors?.length ?? colorCounts[item.id];
+    const price = override?.price ?? catalog[item.id];
+    if (!Array.isArray(itemSizes) || !itemSizes.includes(item.size)) throw new Error('Choose a valid size.');
+    if (!Number.isInteger(item.color) || item.color < 0 || item.color >= itemColors) throw new Error('Choose a valid color.');
+    if (!Number.isInteger(item.qty) || item.qty < 1 || item.qty > 10) throw new Error('Choose a quantity from 1 to 10.');
+    return { id: item.id, size: item.size, color: item.color, qty: item.qty, unitPrice: price };
+  });
+  const subtotal = items.reduce((sum, item) => sum + item.unitPrice * item.qty, 0);
+  const code = String(input.promo || '').trim().toUpperCase();
+  const coupon = code ? coupons.find(rule => rule.code === code) ?? (code === 'MUSE10' ? { code, kind: 'percent', value: 10, minSubtotal: 0, active: true } : null) : null;
+  if (code && (!coupon || !coupon.active || (coupon.expiresAt && Date.parse(coupon.expiresAt) < Date.now()) || subtotal < (coupon.minSubtotal || 0))) throw new Error('This coupon is unavailable for this bag.');
+  const discount = coupon ? Math.min(subtotal, coupon.kind === 'fixed' ? coupon.value : Math.round(subtotal * coupon.value / 100)) : 0;
+  const delivery = input.delivery === 'express' ? 'Express' : 'Standard';
+  const shipping = delivery === 'Express' ? 399 : subtotal - discount >= 4999 ? 0 : 199;
+  const total = subtotal - discount + shipping;
+  return { items, subtotal, discount, shipping, delivery, total, coupon: coupon && { code: coupon.code, kind: coupon.kind, value: coupon.value, minSubtotal: coupon.minSubtotal || 0 } };
+}
+
+export function createOrder(input, options = {}) {
   if (!input || typeof input !== 'object') throw new Error('Invalid order.');
   const email = requiredText(input.email, 'email', 254);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error('Enter a valid email.');
@@ -100,30 +129,17 @@ export function createOrder(input) {
     zip: requiredText(input.zip, 'postal code', 30),
     country: requiredText(input.country, 'country', 80)
   };
-  if (!Array.isArray(input.items) || input.items.length === 0 || input.items.length > 30) {
-    throw new Error('Your bag must contain 1 to 30 items.');
-  }
-  const items = input.items.map(item => {
-    if (!item || !Object.hasOwn(catalog, item.id)) throw new Error('Your bag contains an unavailable item.');
-    if (!sizes[item.id].includes(item.size)) throw new Error('Choose a valid size.');
-    if (!Number.isInteger(item.color) || item.color < 0 || item.color >= colorCounts[item.id]) throw new Error('Choose a valid color.');
-    if (!Number.isInteger(item.qty) || item.qty < 1 || item.qty > 10) throw new Error('Choose a quantity from 1 to 10.');
-    return { id: item.id, size: item.size, color: item.color, qty: item.qty, unitPrice: catalog[item.id] };
-  });
-  const subtotal = items.reduce((sum, item) => sum + item.unitPrice * item.qty, 0);
-  const discount = input.promo === 'MUSE10' ? Math.round(subtotal * 0.1) : 0;
-  const delivery = input.delivery === 'express' ? 'Express' : 'Standard';
-  const shipping = delivery === 'Express' ? 399 : subtotal - discount >= 4999 ? 0 : 199;
-  const total = subtotal - discount + shipping;
+  const { items, subtotal, discount, shipping, delivery, total, coupon } = priceCart(input, options);
   return {
-    id: `MF-${randomBytes(10).toString('hex').toUpperCase()}`,
+    id: `MF-${randomBytes(16).toString('hex').toUpperCase()}`,
     currency: 'INR',
     date: new Date().toISOString(),
-    status: 'Demo order received',
+    status: 'pending',
     customer,
     items,
     subtotal,
     discount,
+    couponCode: coupon?.code || null,
     shipping,
     delivery,
     total

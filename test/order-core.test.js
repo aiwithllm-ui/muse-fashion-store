@@ -16,7 +16,7 @@ test('the server calculates totals from its catalog', () => {
   assert.equal(order.shipping, 0);
   assert.equal(order.total, 8998);
   assert.equal(order.currency, 'INR');
-  assert.match(order.id, /^MF-[A-F0-9]{20}$/);
+  assert.match(order.id, /^MF-[A-F0-9]{32}$/);
 });
 
 test('invalid variants and quantities cannot create orders', () => {
