@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { get, list, put } from '@vercel/blob';
 import { database, databaseReady, productOverrides, categoryOverrides, couponRules } from './db.js';
 import { adminConfigured, sameOrigin, validAdminSession } from './admin-auth.js';
+import { logServerError } from './safe-log.js';
 
 const headers = { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' };
 const respond = (body, status = 200) => Response.json(body, { status, headers });
@@ -100,7 +101,7 @@ export async function GET(request) {
       sql`SELECT id, order_id, previous_status, status, note, created_at FROM order_events ORDER BY created_at DESC LIMIT 100`
     ]);
     return respond({ orders: orders.map(row => ({ ...row.data, status: row.status })), recent: recent.map(row => ({ ...row.data, status: row.status })), metrics: counts[0], page, products, categories, coupons, events, databaseReady: true });
-  } catch (error) { console.error('Admin dashboard failed', error); return respond({ error: 'Could not load admin data.' }, 503); }
+  } catch (error) { logServerError('Admin dashboard failed', error); return respond({ error: 'Could not load admin data.' }, 503); }
 }
 export async function POST(request) {
   const denied = checkRequest(request); if (denied) return denied;
@@ -171,7 +172,7 @@ export async function POST(request) {
     return respond({ error: 'Unknown admin action.' }, 404);
   } catch (error) {
     if (error instanceof SyntaxError || error.message?.startsWith('Enter ') || /^(Invalid|Choose|Add |Image|Request|Upload|Coupon|Product|Category)/.test(error.message || '')) return respond({ error: error.message }, 400);
-    console.error('Admin action failed', error);
+    logServerError('Admin action failed', error);
     return respond({ error: 'Could not save the change.' }, 503);
   }
 }

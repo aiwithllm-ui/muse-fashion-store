@@ -1,6 +1,7 @@
 import { get, put } from '@vercel/blob';
 import { createOrder, publicOrder } from './order-core.js';
 import { database, databaseReady, productOverrides, couponRules } from './db.js';
+import { logServerError } from './safe-log.js';
 
 const headers = { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' };
 const respond = (body, status = 200) => Response.json(body, { status, headers });
@@ -22,7 +23,7 @@ export async function POST(request) {
       options = { productOverrides: products, coupons };
     }
   } catch (error) {
-    console.error('Order catalog lookup failed', error);
+    logServerError('Order catalog lookup failed', error);
     return respond({ error: 'Store data is temporarily unavailable. Please try again.' }, 503);
   }
   let order;
@@ -43,7 +44,7 @@ export async function POST(request) {
     }
     return respond({ order: publicOrder(order) }, 201);
   } catch (error) {
-    console.error('Order storage failed', error);
+    logServerError('Order storage failed', error);
     return respond({ error: 'Order storage is temporarily unavailable. Please try again.' }, 503);
   }
 }
@@ -62,7 +63,7 @@ export async function GET(request) {
     const order = JSON.parse(await new Response(result.stream).text());
     return respond({ order: publicOrder(order) });
   } catch (error) {
-    console.error('Order retrieval failed', error);
+    logServerError('Order retrieval failed', error);
     return respond({ error: 'Order lookup is temporarily unavailable.' }, 503);
   }
 }
