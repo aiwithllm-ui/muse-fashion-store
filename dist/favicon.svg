@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
-  <title id="title">Muse Fashion</title>
+  <title id="title">Gulmara Suits</title>
   <defs>
-    <path id="m" d="M3 55V9h14l15 21L47 9h14v46H47V30L32 52 17 30v25z"/>
+    <path id="g" d="M54 18C49 12 42 9 32 9 18 9 8 19 8 32s10 23 24 23c10 0 18-4 23-10V31H34v10h9c-3 3-7 4-11 4-8 0-13-6-13-13s5-13 13-13c5 0 9 2 12 5z"/>
     <clipPath id="left-half"><path d="M0 0h32v64H0z"/></clipPath>
     <clipPath id="right-half"><path d="M32 0h32v64H32z"/></clipPath>
   </defs>
-  <use href="#m" fill="#fff" stroke="#050505" stroke-width="4" stroke-linejoin="round" paint-order="stroke fill" clip-path="url(#left-half)"/>
-  <use href="#m" fill="#050505" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke fill" clip-path="url(#right-half)"/>
+  <use href="#g" fill="#fff" stroke="#050505" stroke-width="4" stroke-linejoin="round" paint-order="stroke fill" clip-path="url(#left-half)"/>
+  <use href="#g" fill="#050505" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke fill" clip-path="url(#right-half)"/>
 </svg>

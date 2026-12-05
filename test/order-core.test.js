@@ -5,7 +5,7 @@ import { createOrder, publicOrder } from '../lib/order-core.js';
 const valid = {
   email: 'test@example.com', firstName: 'Taylor', lastName: 'Example',
   address: '123 Test Street', city: 'Austin', state: 'Texas', zip: '78701',
-  country: 'United States', delivery: 'standard', promo: 'MUSE10',
+  country: 'United States', delivery: 'standard', promo: 'GULMARA10',
   items: [{ id: 'linen-blazer', size: 'M', color: 0, qty: 2 }]
 };
 

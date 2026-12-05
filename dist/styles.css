@@ -6,3 +6,8 @@
 .wishlist-heart{width:23px;height:23px;overflow:visible;display:block}.heart-outline{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.heart-fill{fill:#b35353;clip-path:inset(100% 0 0);transition:clip-path .34s cubic-bezier(.2,.7,.2,1)}[data-action="wishlist"][aria-pressed="true"] .heart-fill{clip-path:inset(0 0 0)}.heart-btn[aria-pressed="true"],.product-wishlist[aria-pressed="true"]{color:#b35353}.heart-pop .wishlist-heart{animation:heart-pop .38s cubic-bezier(.2,.8,.25,1)}@keyframes heart-pop{0%{transform:scale(.75)}55%{transform:scale(1.24)}100%{transform:scale(1)}}@media(prefers-reduced-motion:reduce){.heart-fill{transition:none}.heart-pop .wishlist-heart{animation:none}}
 
 .desktop-nav .studio-link{color:var(--accent);border-bottom:1px solid currentColor;padding-bottom:2px;white-space:nowrap}@media(max-width:1100px){.desktop-nav .studio-link{display:none}}
+
+/* Longer Gulmara wordmark in the original three-column header. */
+.brand{font-size:20px;letter-spacing:.08em}
+@media(max-width:700px){.brand{font-size:16px;letter-spacing:.05em}}
+@media(max-width:380px){.brand{font-size:14px}}

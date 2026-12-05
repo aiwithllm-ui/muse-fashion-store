@@ -1,6 +1,6 @@
-# Muse Fashion
+# Gulmara Suits
 
-A responsive fashion storefront and matching store studio inspired by the supplied Figma community design. The frontend uses plain HTML, CSS, and JavaScript. Vercel Functions validate checkout and admin changes. Neon Postgres stores orders, catalog overrides, categories, coupons, and order activity; private Vercel Blob stores uploaded product images and provides a fallback for orders placed before the database was connected.
+A responsive Gulmara Suits storefront and matching store studio inspired by the supplied Figma community design. The frontend uses plain HTML, CSS, and JavaScript. Vercel Functions validate checkout and admin changes. Neon Postgres stores orders, catalog overrides, categories, coupons, and order activity; private Vercel Blob stores uploaded product images and provides a fallback for orders placed before the database was connected.
 
 ## Preview locally
 
@@ -16,7 +16,7 @@ The Python server previews the storefront and admin design only. Checkout and ad
 
 ## Shopping flow
 
-Browse 30 products, filter and sort, search, choose a product size and color, save favorites, edit the bag, apply promo code `MUSE10`, and place a demo order. Prices and totals are in Indian rupees. Bag, wishlist, and order history are stored in the browser. Submitted orders are validated by `/api/orders` and saved in Postgres when `DATABASE_URL` is set. Receipt links retrieve a limited order summary from the server.
+Browse 30 products, filter and sort, search, choose a product size and color, save favorites, edit the bag, apply promo code `GULMARA10`, and place a demo order. Prices and totals are in Indian rupees. Bag, wishlist, and order history are stored in the browser. Submitted orders are validated by `/api/orders` and saved in Postgres when `DATABASE_URL` is set. Receipt links retrieve a limited order summary from the server.
 
 Checkout creates a durable demo order record but does not charge a card, send email, reserve inventory, or initiate fulfillment. This is a showcase prototype, not a live merchant checkout. Connect a **private** Vercel Blob store to the Vercel project before accepting orders or uploading images; the project uses Vercel OIDC to access it.
 
@@ -24,7 +24,7 @@ Checkout creates a durable demo order record but does not charge a card, send em
 
 Open `/admin.html` from the storefront's Admin Studio navigation, mobile menu, or footer. The sign-in page has **Sign in**, **Request access**, and (until the first owner is created) **Owner setup**. New accounts are stored as pending in Neon. The approved owner reviews them in the **Access** section and can approve, decline, or revoke access. Revocation invalidates active sessions. Passwords use salted scrypt hashes; browser sessions use random opaque tokens stored only as hashes in Postgres, expire after four hours, and are sent in Secure HttpOnly SameSite cookies. Account and order mutations require same-origin requests. The private `MUSE_ADMIN_KEY` is used only to create the first owner account, and only while no owner exists.
 
-The studio shows store metrics, searchable and paginated orders, review status controls, activity notes, product and category editing, colour-specific photo uploads, and percentage or fixed rupee coupons. Changes take effect on the storefront and server-side checkout. The default `MUSE10` offer can be edited or disabled from the studio. Approved users can change their own password.
+The studio shows store metrics, searchable and paginated orders, review status controls, activity notes, product and category editing, colour-specific photo uploads, and percentage or fixed rupee coupons. Changes take effect on the storefront and server-side checkout. The default `GULMARA10` offer can be edited or disabled from the studio. Approved users can change their own password.
 
 ## Database setup
 
