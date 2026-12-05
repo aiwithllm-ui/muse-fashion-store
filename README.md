@@ -22,15 +22,17 @@ Checkout creates a durable demo order record but does not charge a card, send em
 
 ## Store studio
 
-Open `/admin.html`. Sign in with the private `MUSE_ADMIN_KEY` (at least 32 random characters). The key is sent only once to `/api/admin-session`; subsequent admin requests use a signed, four-hour HttpOnly cookie. The studio shows store metrics, searchable and paginated orders, review status controls, activity notes, product and category editing, colour-specific photo uploads, and percentage or fixed rupee coupons. Changes take effect on the storefront and server-side checkout. The default `MUSE10` offer can be edited or disabled from the studio.
+Open `/admin.html` from the storefront's Admin Studio navigation, mobile menu, or footer. The sign-in page has **Sign in**, **Request access**, and (until the first owner is created) **Owner setup**. New accounts are stored as pending in Neon. The approved owner reviews them in the **Access** section and can approve, decline, or revoke access. Revocation invalidates active sessions. Passwords use salted scrypt hashes; browser sessions use random opaque tokens stored only as hashes in Postgres, expire after four hours, and are sent in Secure HttpOnly SameSite cookies. Account and order mutations require same-origin requests. The private `MUSE_ADMIN_KEY` is used only to create the first owner account, and only while no owner exists.
+
+The studio shows store metrics, searchable and paginated orders, review status controls, activity notes, product and category editing, colour-specific photo uploads, and percentage or fixed rupee coupons. Changes take effect on the storefront and server-side checkout. The default `MUSE10` offer can be edited or disabled from the studio. Approved users can change their own password.
 
 ## Database setup
 
 1. Create a Neon Postgres project in the region nearest your customers.
-2. Run [db/schema.sql](db/schema.sql) in the Neon SQL Editor.
+2. Run [db/schema.sql](db/schema.sql) in the Neon SQL Editor. It can be rerun safely to add the admin account tables to an existing project.
 3. Add the pooled Neon connection string as `DATABASE_URL` in the Vercel project's environment variables. Keep it secret. Add a different, randomly generated 32+ character value as `MUSE_ADMIN_KEY`. Do not put either value in GitHub or browser JavaScript.
 4. Redeploy the Vercel project so its Functions load the new environment variables.
-5. Open `/admin.html`, sign in, and use **Import earlier orders** to copy any existing private Blob orders to Postgres. The import is idempotent and leaves the original Blob records intact.
+5. Open `/admin.html` and use **Owner setup** once with `MUSE_ADMIN_KEY`, your email, and a 12+ character password. After signing in, review staff access requests under **Access**. Use **Import earlier orders** to copy any existing private Blob orders to Postgres. The import is idempotent and leaves the original Blob records intact.
 
 If `DATABASE_URL` is unset, the public catalog uses its built-in products and checkout keeps using the original private Blob order storage. The admin studio is unavailable until both environment variables are set.
 

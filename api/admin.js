@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { get, list, put } from '@vercel/blob';
 import { database, databaseReady, productOverrides, categoryOverrides, couponRules } from './db.js';
-import { adminConfigured, sameOrigin, validAdminSession } from './admin-auth.js';
+import { adminConfigured, adminForRequest, sameOrigin } from './admin-auth.js';
 import { logServerError } from './safe-log.js';
 
 const headers = { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' };
@@ -15,11 +15,16 @@ const integer = (value, label, min, max) => {
   if (!Number.isInteger(value) || value < min || value > max) throw new Error(`Enter a valid ${label}.`);
   return value;
 };
-function checkRequest(request) {
+async function checkRequest(request) {
   if (!databaseReady() || !adminConfigured()) return respond({ error: 'Admin setup is incomplete. Configure DATABASE_URL and MUSE_ADMIN_KEY.' }, 503);
-  if (!validAdminSession(request)) return respond({ error: 'Your admin session has expired. Sign in again.' }, 401);
   if (request.method !== 'GET' && !sameOrigin(request)) return respond({ error: 'Request origin is not allowed.' }, 403);
-  return null;
+  try {
+    const admin = await adminForRequest(request);
+    return admin || respond({ error: 'Your admin session has expired. Sign in again.' }, 401);
+  } catch (error) {
+    logServerError('Admin session lookup failed', error);
+    return respond({ error: 'Admin service is temporarily unavailable.' }, 503);
+  }
 }
 function imageUrl(value) {
   if (typeof value !== 'string' || value.length > 600) throw new Error('Enter a valid image URL.');
@@ -76,7 +81,7 @@ async function readBody(request) {
   return JSON.parse(raw);
 }
 export async function GET(request) {
-  const denied = checkRequest(request); if (denied) return denied;
+  const admin = await checkRequest(request); if (admin instanceof Response) return admin;
   try {
     const sql = database();
     const params = new URL(request.url).searchParams;
@@ -100,11 +105,11 @@ export async function GET(request) {
       productOverrides(sql), categoryOverrides(sql), couponRules(sql),
       sql`SELECT id, order_id, previous_status, status, note, created_at FROM order_events ORDER BY created_at DESC LIMIT 100`
     ]);
-    return respond({ orders: orders.map(row => ({ ...row.data, status: row.status })), recent: recent.map(row => ({ ...row.data, status: row.status })), metrics: counts[0], page, products, categories, coupons, events, databaseReady: true });
+    return respond({ orders: orders.map(row => ({ ...row.data, status: row.status })), recent: recent.map(row => ({ ...row.data, status: row.status })), metrics: counts[0], page, products, categories, coupons, events, admin: { name: admin.name, email: admin.email, role: admin.role }, databaseReady: true });
   } catch (error) { logServerError('Admin dashboard failed', error); return respond({ error: 'Could not load admin data.' }, 503); }
 }
 export async function POST(request) {
-  const denied = checkRequest(request); if (denied) return denied;
+  const admin = await checkRequest(request); if (admin instanceof Response) return admin;
   const action = new URL(request.url).searchParams.get('action');
   try {
     if (action === 'upload') {

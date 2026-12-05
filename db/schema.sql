@@ -37,3 +37,32 @@ CREATE TABLE IF NOT EXISTS order_events (
   created_at timestamptz NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS order_events_order_idx ON order_events (order_id, created_at DESC);
+
+CREATE TABLE IF NOT EXISTS admin_users (
+  id uuid PRIMARY KEY,
+  name text NOT NULL,
+  email text NOT NULL UNIQUE,
+  password_salt text NOT NULL,
+  password_hash text NOT NULL,
+  role text NOT NULL CHECK (role IN ('owner','staff')),
+  status text NOT NULL CHECK (status IN ('pending','approved','denied','revoked')),
+  created_at timestamptz NOT NULL DEFAULT now(),
+  reviewed_at timestamptz,
+  reviewed_by uuid REFERENCES admin_users(id)
+);
+CREATE UNIQUE INDEX IF NOT EXISTS admin_one_owner_idx ON admin_users ((role)) WHERE role = 'owner';
+CREATE INDEX IF NOT EXISTS admin_users_status_idx ON admin_users (status, created_at DESC);
+
+CREATE TABLE IF NOT EXISTS admin_sessions (
+  token_hash text PRIMARY KEY,
+  user_id uuid NOT NULL REFERENCES admin_users(id) ON DELETE CASCADE,
+  expires_at timestamptz NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS admin_sessions_user_idx ON admin_sessions (user_id);
+
+CREATE TABLE IF NOT EXISTS admin_auth_limits (
+  bucket text PRIMARY KEY,
+  attempts integer NOT NULL DEFAULT 0,
+  window_start timestamptz NOT NULL DEFAULT now()
+);
