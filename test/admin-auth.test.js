@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { accountFields, adminForRequest, createAdminCookie, newSessionToken, passwordMatches, passwordRecord, sameOrigin, sessionToken, tokenHash, validAdminKey } from '../api/admin-auth.js';
+import { accountFields, adminForRequest, createAdminCookie, newSessionToken, passwordMatches, passwordRecord, sameOrigin, sessionToken, tokenHash, validAdminKey } from '../lib/admin-auth.js';
 import { POST as signIn } from '../api/admin-session.js';
 import { POST as signUp } from '../api/admin-signup.js';
 

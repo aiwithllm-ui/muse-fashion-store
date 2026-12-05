@@ -1,7 +1,7 @@
 import { get, put } from '@vercel/blob';
-import { createOrder, publicOrder } from './order-core.js';
-import { database, databaseReady, productOverrides, couponRules } from './db.js';
-import { logServerError } from './safe-log.js';
+import { createOrder, publicOrder } from '../lib/order-core.js';
+import { database, databaseReady, productOverrides, couponRules } from '../lib/db.js';
+import { logServerError } from '../lib/safe-log.js';
 
 const headers = { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' };
 const respond = (body, status = 200) => Response.json(body, { status, headers });

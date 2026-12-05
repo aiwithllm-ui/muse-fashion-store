@@ -1,5 +1,5 @@
-import { databaseReady, database, productOverrides, categoryOverrides } from './db.js';
-import { logServerError } from './safe-log.js';
+import { databaseReady, database, productOverrides, categoryOverrides } from '../lib/db.js';
+import { logServerError } from '../lib/safe-log.js';
 const headers = { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' };
 export async function GET() {
   if (!databaseReady()) return Response.json({ products: [], categories: [], databaseReady: false }, { headers });

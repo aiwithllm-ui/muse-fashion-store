@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
-import { database } from './db.js';
-import { accountFields, adminConfigured, authBucket, passwordRecord, sameOrigin, underRateLimit, validAdminKey } from './admin-auth.js';
-import { logServerError } from './safe-log.js';
+import { database } from '../lib/db.js';
+import { accountFields, adminConfigured, authBucket, passwordRecord, sameOrigin, underRateLimit, validAdminKey } from '../lib/admin-auth.js';
+import { logServerError } from '../lib/safe-log.js';
 
 const headers = { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' };
 const respond = (body, status = 200) => Response.json(body, { status, headers });

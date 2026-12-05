@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { logServerError } from '../api/safe-log.js';
+import { logServerError } from '../lib/safe-log.js';
 
 test('server logs omit exception messages that may contain credentials', () => {
   const previous = console.error;

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { priceCart } from '../api/order-core.js';
+import { priceCart } from '../lib/order-core.js';
 import { validateProduct, validateCoupon } from '../api/admin.js';
 
 const bag = { items: [{ id: 'everyday-shirt', size: 'M', color: 0, qty: 2 }], delivery: 'standard' };

@@ -1,8 +1,8 @@
 import { randomUUID } from 'node:crypto';
 import { get, list, put } from '@vercel/blob';
-import { database, databaseReady, productOverrides, categoryOverrides, couponRules } from './db.js';
-import { adminConfigured, adminForRequest, sameOrigin } from './admin-auth.js';
-import { logServerError } from './safe-log.js';
+import { database, databaseReady, productOverrides, categoryOverrides, couponRules } from '../lib/db.js';
+import { adminConfigured, adminForRequest, sameOrigin } from '../lib/admin-auth.js';
+import { logServerError } from '../lib/safe-log.js';
 
 const headers = { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' };
 const respond = (body, status = 200) => Response.json(body, { status, headers });

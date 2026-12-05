@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createOrder, publicOrder } from '../api/order-core.js';
+import { createOrder, publicOrder } from '../lib/order-core.js';
 
 const valid = {
   email: 'test@example.com', firstName: 'Taylor', lastName: 'Example',
